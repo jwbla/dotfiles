@@ -107,6 +107,7 @@ if command -v fzf >/dev/null && command -v bat >/dev/null; then
 fi
 alias nv=nvim
 alias n='nvim .'
+alias e=emacs
 
 # ------------------------------
 # Aliases: Tmux
