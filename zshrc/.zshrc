@@ -388,4 +388,3 @@ fi
 unset -f _zsh_plugin
 unset _pal
 true
-export VAULT_ADDR=https://vault.i.realgamers.tv
