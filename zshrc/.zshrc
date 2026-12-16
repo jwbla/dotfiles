@@ -282,6 +282,12 @@ fi
 # Shell Init & MOTD
 # ------------------------------
 _motd
+# Background and silent, so a slow or unreachable sync server never delays the
+# prompt. Runs after the motd, so pulled changes show up in the next shell's.
+# Like the motd, only fresh terminals sync, not every tmux pane.
+if [[ -z "$TMUX" ]] && command -v task &>/dev/null; then
+  task rc.confirmation=off sync </dev/null &>/dev/null &!
+fi
 # command -v starship >/dev/null && eval "$(starship init zsh)"
 command -v zoxide   >/dev/null && eval "$(zoxide init zsh)"
 # command -v tv       >/dev/null && eval "$(tv init zsh)"
