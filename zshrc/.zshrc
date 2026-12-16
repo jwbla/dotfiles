@@ -134,6 +134,7 @@ if command -v eza >/dev/null; then
   alias lt="eza --tree --level=2 --long --icons --git"
   alias ltree="eza --tree --level=2  --icons --git"
   alias lsd="eza -lD --icons --git -a --group-directories-first"   # list directories only
+  alias ls=exa
 else
   alias l="ls -lA --color=auto --group-directories-first"
   alias lsd="ls -lAd --color=auto */ .*/ 2>/dev/null"

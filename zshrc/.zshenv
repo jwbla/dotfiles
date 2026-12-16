@@ -13,7 +13,12 @@ export EDITOR=nvim
 
 # Share one Cargo build target dir across all Rust projects on this machine.
 # Cargo's fingerprinting isolates per-crate artifacts inside this dir.
-export CARGO_TARGET_DIR="$HOME/.cache/cargo-target"
+# It grows to tens of GB, so it lives on the data drive where there is one.
+if [[ -d /data/cargo-target ]]; then
+  export CARGO_TARGET_DIR="/data/cargo-target"
+else
+  export CARGO_TARGET_DIR="$HOME/.cache/cargo-target"
+fi
 
 # Pull in private env (API keys, etc.) from the rgtv-domain repo if installed.
 # Graceful no-op on machines without the private repo stowed.
