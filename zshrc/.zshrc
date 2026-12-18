@@ -299,17 +299,15 @@ if command -v atuin >/dev/null 2>&1; then
     # a tmux pane or subshell spawned from this one inherits the answer
     # instead of re-probing. Two curl attempts capped at 150ms each -> at
     # most ~300ms added to shell startup, never an unbounded hang on a
-    # server that's down or a LAN that's slow. Name first
-    # (atuin.h.jwbla.com — not in pihole yet, so this leg is expected to
-    # fail today, but it starts working for free the day the operator pushes
-    # that DNS fragment), IP second, then the unauthenticated local default.
+    # server that's down or a LAN that's slow. Name first (atuin.i.jwbla.com,
+    # HTTPS through caddy), IP second, then the unauthenticated local default.
     # config.toml's sync_address stays commented out on purpose: atuin reads
     # ATUIN_SYNC_ADDRESS over the file, so a static value there would only
     # ever be wrong half the time.
     if [[ -z "$ATUIN_SYNC_ADDRESS" ]] && command -v curl >/dev/null 2>&1; then
         if curl -fsS --max-time 0.15 --connect-timeout 0.15 \
-            http://atuin.h.jwbla.com:8888/healthz >/dev/null 2>&1; then
-            export ATUIN_SYNC_ADDRESS="http://atuin.h.jwbla.com:8888"
+            https://atuin.i.jwbla.com/healthz >/dev/null 2>&1; then
+            export ATUIN_SYNC_ADDRESS="https://atuin.i.jwbla.com"
         elif curl -fsS --max-time 0.15 --connect-timeout 0.15 \
             http://192.168.1.114:8888/healthz >/dev/null 2>&1; then
             export ATUIN_SYNC_ADDRESS="http://192.168.1.114:8888"
