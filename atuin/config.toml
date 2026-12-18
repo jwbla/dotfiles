@@ -20,15 +20,18 @@
 #
 # The operator's own account is not created by this file or by the server's
 # installer — that first `atuin register` is a manual, deliberate step (see
-# jwbla-infra/services/atuin/README.md). Until it's done, sync is local-only
-# regardless of which address gets probed:
-#   atuin register -u <user> -e <email> --host http://192.168.1.114:8888
-#   atuin sync
+# jwbla-infra/services/atuin/README.md), done 2026-12-18 at
+# https://atuin.i.jwbla.com. A new machine logs in instead of registering:
+#   ATUIN_SYNC_ADDRESS=https://atuin.i.jwbla.com atuin login -u <user>
 # NOTE: sync is E2E encrypted with ~/.local/share/atuin/key. That key already
 # exists here — it was generated locally, because [dotfiles] below needs it
 # even with sync off (see the caveat there). It is NOT recoverable from the
 # server, so back it up before syncing anywhere.
-auto_sync = false
+#
+# Sync in the background after a command, at most every sync_frequency. Off the
+# LAN the zshrc probe falls back to 127.0.0.1 and those attempts fail quietly.
+auto_sync = true
+sync_frequency = "10m"
 
 # pacman owns the atuin version on this box; don't nag about upstream releases.
 update_check = false
