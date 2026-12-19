@@ -44,6 +44,15 @@ depends on where this repo is cloned; they read sysfs, so a Mac gets none.
 Re-running it also removes any symlink into this repo whose target no longer
 exists — what an older revision linked and a later one moved or dropped.
 
+`~/.gitconfig` is not linked, because it also holds per-machine state (your
+email, the credential helper, the fleet's mirror rewrites). Instead the
+installer sets the preference keys one by one with `git config --global`:
+delta as the pager (only when delta is installed) and `merge.conflictStyle
+zdiff3`. Everything else in the file is left alone.
+
+The Neovim config is a separate repo, `github.com/jwbla/jwbla-nvim`, cloned to
+`~/.config/nvim` by hand. The installer reminds you when it is missing.
+
 ### Coder workspaces
 
 Point the workspace's dotfiles URL at this repo (or run
@@ -99,7 +108,7 @@ fc-cache -fv
 The zshrc degrades gracefully when tools are missing, but expects:
 
 - **core**: zsh, tmux, starship, fzf
-- **nice to have**: eza (`l`/`lt`/`lsd`), bat (`inv` preview), zoxide, git-delta,
+- **nice to have**: eza (`l`/`lt`/`lsd`), bat (`inv` preview), zoxide, git-delta (the git pager; installed by `--packages`),
   television (`tv`), atuin (Ctrl+R / Up history search — see below),
   zsh-syntax-highlighting + zsh-autosuggestions (command-line coloring and
   ghost-text completions; skipped when absent)

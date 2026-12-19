@@ -194,7 +194,7 @@ check_ghostty() {
 # Package name and proving binary are DIFFERENT axES, which is why PKG_BIN
 # exists: neovim's binary is `nvim`, so a `command -v neovim` check never fires
 # and the installer would happily apt-install a downgrade over a newer build.
-PKGS_CLI=(zsh tmux starship atuin jq fzf eza zoxide neovim git
+PKGS_CLI=(zsh tmux starship atuin jq fzf eza zoxide neovim git git-delta
           zsh-syntax-highlighting zsh-autosuggestions)
 
 # Terminals, installed on a Linux desktop only: on macOS both are casks that
@@ -219,8 +219,9 @@ pkg_for() {
 # the package name.
 pkg_bin() {
     case "$1" in
-        neovim) printf '%s' nvim ;;
-        *)      printf '%s' "$1" ;;
+        neovim)    printf '%s' nvim ;;
+        git-delta) printf '%s' delta ;;
+        *)         printf '%s' "$1" ;;
     esac
 }
 
@@ -346,6 +347,41 @@ link bin/tmux-session-manager.sh "$HOME/.config/tms/tmux-session-manager.sh"
 if [[ ! -s "$HOME/.config/dex/token" ]]; then
     echo "  ℹ️  no ~/.config/dex/token yet; dex CLI commands will get 401 until you make one:"
     echo "       echo '<your dex bearer token>' > ~/.config/dex/token && chmod 600 ~/.config/dex/token"
+fi
+
+# --- git -------------------------------------------------------------------
+# ~/.gitconfig is NOT linked: it also holds per-machine state this repo must
+# never carry (user.email, the credential helper and its timeout, the fleet's
+# url.insteadOf mirror rewrites). So the parts that ARE preference are set key
+# by key with `git config --global`, which leaves every other line alone.
+# Re-running sets the same values again, so this is idempotent.
+configure_git() {
+    command -v git >/dev/null 2>&1 || return 0
+    # delta as the pager. Only when it is installed: core.pager=delta with no
+    # delta on PATH turns every `git log` and `git diff` into an error.
+    if command -v delta >/dev/null 2>&1; then
+        git config --global core.pager delta
+        git config --global interactive.diffFilter "delta --color-only"
+        git config --global delta.navigate true        # n/N jump between files
+        git config --global delta.line-numbers true
+        echo "  ✅ git: delta is the pager"
+    else
+        echo "  ℹ️  git-delta missing; git keeps its default pager (install with --packages)"
+    fi
+    # zdiff3 shows the common ancestor inside every conflict, which is what
+    # delta renders best. Not a delta setting, so it is set either way.
+    git config --global merge.conflictStyle zdiff3
+}
+echo "🔧 Configuring git..."
+configure_git
+
+# --- neovim ----------------------------------------------------------------
+# The editor config is its own repo (github.com/jwbla/jwbla-nvim), cloned by
+# hand rather than linked from here -- plugin state lives inside the checkout.
+# It is still part of setting up a machine, so say when it is missing.
+if [[ ! -d "$HOME/.config/nvim" ]]; then
+    echo "  ℹ️  no ~/.config/nvim; the editor config is a separate repo:"
+    echo "       git clone git@github.com:jwbla/jwbla-nvim.git ~/.config/nvim"
 fi
 
 for f in "$SCRIPT_DIR"/tms_projects/*.conf; do
