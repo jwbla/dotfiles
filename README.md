@@ -108,11 +108,16 @@ fc-cache -fv
 The zshrc degrades gracefully when tools are missing, but expects:
 
 - **core**: zsh, tmux, starship, fzf
-- **nice to have**: eza (`l`/`lt`/`lsd`), bat (`inv` preview), zoxide, git-delta (the git pager; installed by `--packages`),
-  television (`tv`), atuin (Ctrl+R / Up history search — see below),
+- **nice to have**: eza (`l`/`lt`/`lsd`), bat (`inv` preview), zoxide, git-delta (the git pager),
+  atuin (Ctrl+R / Up history search — see below),
   zsh-syntax-highlighting + zsh-autosuggestions (command-line coloring and
   ghost-text completions; skipped when absent)
 - **desktop**: ghostty/kitty/alacritty
+- **everyday CLI** (no config here reads them, but every machine should have them):
+  fd, yq, rbw (Bitwarden), keychain, stow, tealdeer (`tldr`)
+
+`install.sh --packages` installs everything above that its package manager has.
+On Ubuntu, bat and fd install as `batcat` and `fdfind`, and rbw is not packaged.
 
 ## Terminals and the neu palette
 

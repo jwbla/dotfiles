@@ -270,7 +270,6 @@ fi
 if [[ -f ~/.config/tms/tmux-session-manager.sh ]]; then
   source ~/.config/tms/tmux-session-manager.sh
   alias tt=tmux-session-manager
-  alias ttv=tmux-session-manager-tv
 fi
 
 # ------------------------------
@@ -290,7 +289,6 @@ if [[ -z "$TMUX" ]] && command -v task &>/dev/null; then
 fi
 # command -v starship >/dev/null && eval "$(starship init zsh)"
 command -v zoxide   >/dev/null && eval "$(zoxide init zsh)"
-# command -v tv       >/dev/null && eval "$(tv init zsh)"
 # Last: atuin rebinds ^R and Up, so it must load after the Key Bindings block.
 if command -v atuin >/dev/null 2>&1; then
     # Prefer the self-hosted fleet sync server (jwbla-infra ROADMAP.md M5,

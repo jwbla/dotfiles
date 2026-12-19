@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Tmux Session Manager
-# Source this file in .zshrc to get tmux-session-manager and tmux-session-manager-tv functions
+# Source this file in .zshrc to get the tmux-session-manager function
 
 TMS_CONFIG_DIR="${HOME}/.config/tms/projects"
 TMS_PREVIEW_SCRIPT="${HOME}/.config/tms/preview.sh"
@@ -128,23 +128,6 @@ tmux-session-manager() {
     --height=~50% \
     --preview="$TMS_PREVIEW_SCRIPT {}" \
     --preview-window=right:50%)
-
-  [[ -z "$choice" ]] && return
-  _tms_attach "${choice#* }"
-}
-
-tmux-session-manager-tv() {
-  _tms_ensure_preview_script
-
-  local list
-  list=$(_tms_list_projects)
-  [[ -z "$list" ]] && echo "No projects configured." && return
-
-  local choice
-  choice=$(echo "$list" | tv \
-    --preview-command "$TMS_PREVIEW_SCRIPT {}" \
-    --ansi \
-    --no-sort)
 
   [[ -z "$choice" ]] && return
   _tms_attach "${choice#* }"

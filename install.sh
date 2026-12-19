@@ -195,7 +195,8 @@ check_ghostty() {
 # exists: neovim's binary is `nvim`, so a `command -v neovim` check never fires
 # and the installer would happily apt-install a downgrade over a newer build.
 PKGS_CLI=(zsh tmux starship atuin jq fzf eza zoxide neovim git git-delta
-          zsh-syntax-highlighting zsh-autosuggestions)
+          zsh-syntax-highlighting zsh-autosuggestions
+          bat fd yq rbw keychain stow tealdeer)
 
 # Terminals, installed on a Linux desktop only: on macOS both are casks that
 # `brew install` may or may not resolve, so they stay a manual step there. The
@@ -210,6 +211,11 @@ pkg_for() {
         apt:atuin)    printf '%s' - ;;   # ditto
         apt:neovim)   printf '%s' - ;;   # 24.04 ships 0.9.5; treat as unpackaged
                                          # rather than downgrade a newer build
+        apt:fd)       printf '%s' fd-find ;;  # binary is fdfind there
+        apt:rbw)      printf '%s' - ;;         # not in the Ubuntu archive
+        # Arch and Ubuntu ship kislyuk's yq (jq over YAML); Homebrew's `yq` is
+        # mikefarah's, a different tool with different flags.
+        brew:yq)      printf '%s' python-yq ;;
         brew:timew)   printf '%s' timewarrior ;;
         *)            printf '%s' "$2" ;;
     esac
@@ -221,6 +227,7 @@ pkg_bin() {
     case "$1" in
         neovim)    printf '%s' nvim ;;
         git-delta) printf '%s' delta ;;
+        tealdeer)  printf '%s' tldr ;;
         *)         printf '%s' "$1" ;;
     esac
 }
