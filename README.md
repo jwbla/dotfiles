@@ -117,7 +117,9 @@ The zshrc degrades gracefully when tools are missing, but expects:
   fd, yq, rbw (Bitwarden), keychain, stow, tealdeer (`tldr`)
 
 `install.sh --packages` installs everything above that its package manager has.
-On Ubuntu, bat and fd install as `batcat` and `fdfind`, and rbw is not packaged.
+On Ubuntu, bat and fd install as `batcat` and `fdfind`; `install.sh` links the
+usual names in `~/.local/bin`. rbw and a current neovim are not packaged there:
+until nvim is installed by hand, `EDITOR` falls back to vim, then vi.
 
 ## Terminals and the neu palette
 

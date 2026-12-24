@@ -103,10 +103,10 @@ bindkey '^R' history-incremental-search-backward
 # ------------------------------
 # Guarded: fresh workspaces may lack fzf/bat.
 if command -v fzf >/dev/null && command -v bat >/dev/null; then
-  alias inv='nvim $(fzf --preview="bat --color=always {}")'
+  alias inv='${EDITOR:-nvim} $(fzf --preview="bat --color=always {}")'
 fi
 alias nv=nvim
-alias n='nvim .'
+alias n='${EDITOR:-nvim} .'
 alias e=emacs
 
 # ------------------------------

@@ -337,7 +337,24 @@ do_packages() {
     esac
 }
 
+# Debian and Ubuntu rename two binaries to avoid name clashes: bat is `batcat`
+# and fd is `fdfind`. Link the usual names in ~/.local/bin, so aliases, previews
+# and habits work the same everywhere. A no-op wherever the real name exists.
+link_apt_names() {
+    local pair want have dst
+    for pair in bat:batcat fd:fdfind; do
+        want="${pair%%:*}"; have="${pair#*:}"; dst="$HOME/.local/bin/$want"
+        command -v "$want" >/dev/null 2>&1 && continue
+        command -v "$have" >/dev/null 2>&1 || continue
+        [[ -e "$dst" || -L "$dst" ]] && continue
+        mkdir -p "$HOME/.local/bin"
+        ln -s "$(command -v "$have")" "$dst"
+        echo "  ✅ $dst -> $have"
+    done
+}
+
 do_packages
+link_apt_names
 
 echo "🔗 Linking CLI configs..."
 link zshrc/.zshenv           "$HOME/.zshenv"
@@ -457,11 +474,12 @@ bootstrap_atuin() {
     if command -v atuin >/dev/null 2>&1 || [[ -x "$HOME/.atuin/bin/atuin" ]]; then
         return 0
     fi
-    # --non-interactive is load-bearing, not cosmetic: without it the installer
-    # probes for a tty with `exec 3</dev/tty`, and under dash -- which is /bin/sh
-    # on Debian/Ubuntu, and what a Coder startup_script runs -- a redirection
-    # error on `exec` kills the shell outright. The flag makes it skip the probe.
-    if curl -LsSf https://setup.atuin.sh | sh -s -- --non-interactive; then
+    # The release installer, not https://setup.atuin.sh: that wrapper also edits
+    # ~/.bashrc and installs hooks into Claude Code, codex and others. The shell
+    # setup lives in this repo (.zshenv has ~/.atuin/bin, .zshrc runs the init),
+    # and ~/.zshrc is a link, so a PATH edit would land in this checkout.
+    if curl -LsSf https://github.com/atuinsh/atuin/releases/latest/download/atuin-installer.sh \
+        | ATUIN_NO_MODIFY_PATH=1 sh; then
         echo "  ✅ atuin installed to ~/.atuin/bin"
         # The history db is useless without a key, and `atuin init` exits 1
         # without one -- which silently costs you Ctrl+R on every new shell.
