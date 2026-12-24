@@ -5,11 +5,23 @@
 # typeset -U keeps $path duplicate-free even though .zshenv runs for every
 # nested shell.
 typeset -U path
-path=("$HOME/.local/bin" "$HOME/.cargo/bin" "$HOME/.opencode/bin" $path)
+# ~/.npm-global: npm's prefix where global installs must not need root (zsh does
+# not read ~/.profile, which is where bash finds it). ~/.atuin: install.sh's
+# bootstrap. Folders that do not exist are harmless here.
+path=("$HOME/.local/bin" "$HOME/.cargo/bin" "$HOME/.opencode/bin"
+      "$HOME/.atuin/bin" "$HOME/.npm-global/bin" $path)
 export PATH
 
 export BROWSER=librewolf
+# nvim, unless this machine has none (Ubuntu's is too old to install): git and
+# friends fail outright on an editor that is not there. The Homebrew folders are
+# checked by hand because a Mac may add them to PATH only after this file.
 export EDITOR=nvim
+if ! command -v nvim >/dev/null && [[ ! -x /opt/homebrew/bin/nvim && ! -x /usr/local/bin/nvim ]]; then
+  if command -v vim >/dev/null; then EDITOR=vim
+  elif command -v vi >/dev/null; then EDITOR=vi
+  fi
+fi
 
 # Share one Cargo build target dir across all Rust projects on this machine.
 # Cargo's fingerprinting isolates per-crate artifacts inside this dir.

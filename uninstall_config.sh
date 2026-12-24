@@ -102,6 +102,15 @@ for dir in "${SCAN_DIRS[@]}"; do
     remove_repo_links "$dir"
 done
 
+# install.sh's links for Debian/Ubuntu's renamed binaries point outside the repo.
+for pair in bat:batcat fd:fdfind; do
+    l="$HOME/.local/bin/${pair%%:*}"
+    if [[ -L "$l" && "$(readlink "$l")" == */"${pair#*:}" ]]; then
+        rm "$l"
+        echo "  ✅ Removed $l"
+    fi
+done
+
 # Clean up only the directories this repo creates (deepest first); leave
 # anything non-empty alone.
 echo "🧹 Cleaning up empty directories..."
